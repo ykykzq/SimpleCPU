@@ -1,3 +1,5 @@
+
+
 # SimpleCPU
 
 ## 概述
@@ -6,7 +8,7 @@
 
 本工程使用Verilog语言描述了一个七级流水线CPU，七个流水级分别为`IF`、`IPreD`、`ID`、`EXE`、`PreMEM`、`MEM`、`WB`，各个流水级的功能请参见源代码与相关文档。CPU基于`LoongArch`指令集，支持运算、访存、分支跳转等四十余条用户态指令，具体支持的指令参见[这里](./docs/指令控制信号.xlsx)。该工程还支持串口，通过`UART`协议与外界进行通信。其他技术要求，可以参见[龙芯杯大赛](http://www.nscscc.com)技术方案。
 
-> :heavy_exclamation_mark: 流失级划分仅供参考!
+> :heavy_exclamation_mark: 流水级划分仅供参考!
 >
 > 分这么多流水级只是作者想写一个超过五级的流水线，本作品中流水级划分并不一定合理，并不一定带来很多主频上的收益。
 
@@ -26,24 +28,24 @@
 
 ```
 ├── docs
-│   ├── 指令控制信号.xlsx
-│   ├── LoongArch指令码一览.pdf
-│   ├── 交叉编译                  # 提供Linux下交叉编译工具链
-│   └── 官方文档
+│   ├── 指令控制信号.xlsx
+│   ├── LoongArch指令码一览.pdf
+│   ├── 交叉编译                  # 提供Linux下交叉编译工具链
+│   └── 官方文档
 ├── project                      # NSCSCC提供的vivado工程模板
-│   ├── asm
-│   ├── thinpad_top.srcs
-│   │   ├── constrs_1            # 引脚约束文件
-│   │   ├── sim_1                # testbench，本地跑NSCSCC测试用
-│   │   └── sources_1
-│   │       ├── ip               # 工程所使用的IP核
-│   │       ├── myCPU            # 存放CPU源代码🍎
-│   │       └── new
-│   │           ├── SEG7_LUT.v
-│   │           ├── async.v
-│   │           ├── thinpad_top.v
-│   │           └── vga.v
-│   └── thinpad_top.xpr         # Vivado工程文件
+│   ├── asm
+│   ├── thinpad_top.srcs
+│   │   ├── constrs_1            # 引脚约束文件
+│   │   ├── sim_1                # testbench，本地跑NSCSCC测试用
+│   │   └── sources_1
+│   │       ├── ip               # 工程所使用的IP核
+│   │       ├── myCPU            # 存放CPU源代码🍎
+│   │       └── new
+│   │           ├── SEG7_LUT.v
+│   │           ├── async.v
+│   │           ├── thinpad_top.v
+│   │           └── vga.v
+│   └── thinpad_top.xpr         # Vivado工程文件
 ├── test                        # 《CPU设计实战》labs
 |   ├── README.md
 |   ├── func
